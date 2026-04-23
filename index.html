@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Cocina | Authentic Mexican Cuisine in Somerville, MA</title>
+  <meta name="description" content="Customers seeking authentic Mexican cuisine for quick lunches, leisurely dinners, and special celebrations in Somerville, MA.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;600;700&family=Calistoga&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      /* Brand palette */
+      --color-primary: #C84C31;
+      --color-secondary: #ECA869;
+      --color-accent: #4E9F3D;
+      --color-bg: #F9F7F3;
+      --color-surface: #FFFFFF;
+      --color-text: #3E2723;
+
+      /* Derived tokens */
+      --color-text-light: #6A5D5A;
+      --color-text-on-primary: #FFFFFF;
+      --color-border: #E8E0D5;
+      --color-overlay: rgba(62, 39, 35, 0.6);
+
+      /* Typography */
+      --font-display: 'Calistoga', serif;
+      --font-body: 'Cabin', sans-serif;
+
+      /* Spacing scale */
+      --space-xs: 0.5rem;
+      --space-sm: 1rem;
+      --space-md: 2rem;
+      --space-lg: 4rem;
+      --space-xl: 6rem;
+      --space-2xl: 8rem;
+
+      /* Layout */
+      --max-width: 1200px;
+      --nav-height: 80px;
+
+      /* Transitions */
+      --transition-fast: 200ms ease;
+      --transition-base: 350ms ease;
+      --transition-slow: 600ms cubic-bezier(0.16, 1, 0.3, 1);
+
+      /* Shadows */
+      --shadow-sm: 0 1px 3px rgba(62, 39, 35, 0.08);
+      --shadow-md: 0 4px 12px rgba(62, 39, 35, 0.1);
+      --shadow-lg: 0 8px 30px rgba(62, 39, 35, 0.12);
+
+      /* Border radius */
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 16px;
+      --radius-full: 9999px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      color: var(--color-text);
+      background-color: var(--color-bg);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-display);
+      font-weight: 400;
+      line-height: 1.2;
+      margin-bottom: var(--space-sm);
+    }
+    
+    p { margin-bottom: var(--space-sm); }
+    a { text-decoration: none; color: inherit; transition: color var(--transition-fast); }
+    img { max-width: 100%; height: auto; display: block; }
+    
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 var(--space-sm);
+    }
+    @media (min-width: 768px) { .container { padding: 0 var(--space-md); } }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      font-family: var(--font-body);
+      font-weight: 600;
+      text-align: center;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      border: none;
+      transition: all var(--transition-base);
+    }
+    .btn-primary {
+      background-color: var(--color-primary);
+      color: var(--color-text-on-primary);
+      box-shadow: var(--shadow-sm);
+    }
+    .btn-primary:hover {
+      background-color: #A63C25;
+      transform: scale(1.03);
+      box-shadow: var(--shadow-md);
+    }
+    .btn-secondary {
+      background-color: var(--color-surface);
+      color: var(--color-text);
+      border: 1px solid var(--color-border);
+    }
+    .btn-secondary:hover {
+      background-color: var(--color-bg);
+      transform: scale(1.03);
+    }
+    
+    /* Announcement Bar */
+    .announcement-bar {
+      background-color: var(--color-primary);
+      color: #FFF;
+      text-align: center;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      position: relative;
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: opacity var(--transition-base), height var(--transition-base), padding var(--transition-base);
+    }
+    .announcement-bar.hidden {
+      height: 0; padding: 0; opacity: 0; overflow: hidden;
+    }
+    @media (min-width: 1024px) { .announcement-bar { font-size: 0.95rem; } }
+    .announcement-close {
+      position: absolute;
+      right: var(--space-sm);
+      background: none;
+      border: none;
+      color: #FFF;
+      font-size: 1.2rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    /* Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      height: var(--nav-height);
+      background-color: rgba(249, 247, 243, 0.95);
+      backdrop-filter: blur(10px);
+      z-index: 99;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      transition: transform var(--transition-base);
+    }
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+    .logo {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      color: var(--color-primary);
+      font-weight: 400;
+      letter-spacing: -0.5px;
+    }
+    .nav-links { display: none; }
+    @media (min-width: 1024px) {
+      .nav-links {
+        display: flex;
+        gap: var(--space-md);
+        align-items: center;
+      }
+      .nav-links a {
+        font-weight: 600;
+        color: var(--color-text);
+        position: relative;
+      }
+      .nav-links a::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -4px;
+        left: 0;
+        background-color: var(--color-primary);
+        transition: width var(--transition-fast);
+      }
+      .nav-links a:hover::after, .nav-links a.active::after {
+        width: 100%;
+      }
+      .nav-links .btn { padding: 0.5rem 1.25rem; }
+      .nav-links .btn::after { display: none; }
+    }
+    .mobile-menu-btn {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: var(--color-text);
+      cursor: pointer;
+    }
+    @media (min-width: 1024px) { .mobile-menu-btn { display: none; } }
+    
+    /* Mobile Menu Overlay */
+    .mobile-menu {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100vh;
+      background-color: var(--color-bg);
+      z-index: 101;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: var(--space-md);
+      transform: translateY(-100%);
+      transition: transform var(--transition-base);
+    }
+    .mobile-menu.open { transform: translateY(0); }
+    .mobile-menu a {
+      font-size: 1.5rem;
+      font-family: var(--font-display);
+      color: var(--color-text);
+    }
+    .mobile-menu-close {
+      position: absolute;
+      top: var(--space-md);
+      right: var(--space-md);
+      background: none;
+      border: none;
+      font-size: 2.5rem;
+      color: var(--color-text);
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    /* Sections */
+    section { padding: var(--space-xl) 0; overflow: hidden; }
+    
+    /* Animation Classes */
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity var(--transition-slow), transform var(--transition-slow);
+    }
+    .animate-on-scroll.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    /* Staggered children */
+    .stagger-container .stagger-item {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity var(--transition-slow), transform var(--transition-slow);
+    }
+    .stagger-container.visible .stagger-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .stagger-container.visible .stagger-item:nth-child(1) { transition-delay: 100ms; }
+    .stagger-container.visible .stagger-item:nth-child(2) { transition-delay: 200ms; }
+    .stagger-container.visible .stagger-item:nth-child(3) { transition-delay: 300ms; }
+    .stagger-container.visible .stagger-item:nth-child(4) { transition-delay: 400ms; }
+    .stagger-container.visible .stagger-item:nth-child(5) { transition-delay: 500ms; }
+    .stagger-container.visible .stagger-item:nth-child(6) { transition-delay: 600ms; }
+    
+    /* Hero */
+    .hero {
+      height: 100vh;
+      min-height: 600px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #FFF;
+      background-image: url('https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?q=80&w=1920&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      padding: 0;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: linear-gradient(to bottom, rgba(62, 39, 35, 0.5), rgba(62, 39, 35, 0.8));
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      padding: var(--space-md);
+    }
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: var(--space-sm);
+      color: #FFF;
+    }
+    @media (min-width: 768px) { .hero h1 { font-size: 4.5rem; } }
+    .hero p {
+      font-size: 1.25rem;
+      margin-bottom: var(--space-md);
+      font-weight: 400;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: var(--space-sm);
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    @media (min-width: 768px) {
+      .about-grid { grid-template-columns: 1fr 1fr; gap: var(--space-lg); }
+    }
+    .about-img {
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      width: 100%;
+      height: 500px;
+      object-fit: cover;
+    }
+    .about-text h2 {
+      color: var(--color-primary);
+      font-size: 2.5rem;
+    }
+    .about-text .subheading {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      color: var(--color-secondary);
+      margin-bottom: var(--space-sm);
+    }
+    .about-text p {
+      font-size: 1.1rem;
+      color: var(--color-text-light);
+    }
+
+    /* Menu */
+    .menu-section {
+      background-color: var(--color-surface);
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: var(--space-lg);
+      max-width: 600px;
+      margin-left: auto; margin-right: auto;
+    }
+    .section-header h2 {
+      font-size: 2.5rem;
+      color: var(--color-primary);
+    }
+    .section-header p {
+      color: var(--color-text-light);
+    }
+    .menu-tabs {
+      display: flex;
+      justify-content: flex-start;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+      overflow-x: auto;
+      padding-bottom: var(--space-xs);
+      scrollbar-width: none;
+    }
+    .menu-tabs::-webkit-scrollbar { display: none; }
+    @media (min-width: 768px) { .menu-tabs { justify-content: center; } }
+    
+    .menu-tabs button {
+      background: none;
+      border: none;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      color: var(--color-text-light);
+      cursor: pointer;
+      padding: var(--space-xs) var(--space-sm);
+      border-bottom: 3px solid transparent;
+      transition: all var(--transition-fast);
+      white-space: nowrap;
+    }
+    .menu-tabs button.active {
+      color: var(--color-primary);
+      border-bottom-color: var(--color-primary);
+    }
+    
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-md);
+    }
+    @media (min-width: 768px) { .menu-grid { grid-template-columns: 1fr 1fr; gap: var(--space-xl); } }
+    
+    .menu-item {
+      display: flex;
+      flex-direction: column;
+      border-bottom: 1px dashed var(--color-border);
+      padding-bottom: var(--space-sm);
+      position: relative;
+    }
+    .menu-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.25rem;
+    }
+    .menu-item-title {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      color: var(--color-text);
+      padding-right: var(--space-sm);
+    }
+    .menu-item-price {
+      font-family: var(--font-display);
+      color: var(--color-primary);
+      font-size: 1.2rem;
+    }
+    .menu-item-desc {
+      color: var(--color-text-light);
+      font-size: 0.95rem;
+      max-width: 85%;
+    }
+    .menu-category-content { display: none; }
+    .menu-category-content.active { display: block; animation: fadeIn var(--transition-base); }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: var(--space-sm);
+    }
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      aspect-ratio: 1;
+      box-shadow: var(--shadow-sm);
+    }
+    .gallery-item img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform var(--transition-slow);
+    }
+    .gallery-item:hover img { transform: scale(1.08); }
+    
+    /* Lightbox */
+    .lightbox {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+      background: rgba(30, 20, 18, 0.95);
+      z-index: 1000;
+      display: flex; justify-content: center; align-items: center;
+      opacity: 0; pointer-events: none;
+      transition: opacity var(--transition-fast);
+      backdrop-filter: blur(5px);
+    }
+    .lightbox.active { opacity: 1; pointer-events: auto; }
+    .lightbox img { max-width: 90%; max-height: 90vh; border-radius: var(--radius-md); box-shadow: var(--shadow-lg); }
+    .lightbox-close {
+      position: absolute; top: var(--space-md); right: var(--space-md);
+      background: none; border: none; color: #FFF; font-size: 2.5rem; cursor: pointer; line-height: 1;
+    }
+
+    /* Forms container (Reservation/Contact) */
+    .form-container {
+      background-color: var(--color-surface);
+      padding: var(--space-lg);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .form-group { margin-bottom: var(--space-sm); }
+    .form-group label {
+      display: block; margin-bottom: 0.35rem; font-weight: 600; color: var(--color-text);
+    }
+    .form-control {
+      width: 100%; padding: 0.85rem;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+    .form-control:focus {
+      outline: none; border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgba(200, 76, 49, 0.1);
+    }
+    textarea.form-control { resize: vertical; min-height: 120px; }
+    .form-row {
+      display: grid; grid-template-columns: 1fr; gap: var(--space-sm);
+    }
+    @media (min-width: 600px) { .form-row { grid-template-columns: 1fr 1fr; } }
+    
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: var(--space-md);
+      color: var(--color-accent);
+      background-color: rgba(78, 159, 61, 0.1);
+      border-radius: var(--radius-md);
+    }
+    .form-success h3 { color: var(--color-accent); font-family: var(--font-display); }
+
+    /* Catering Banner */
+    .catering-section { padding-top: 0; }
+    .catering-banner {
+      background: linear-gradient(rgba(62, 39, 35, 0.7), rgba(62, 39, 35, 0.7)), url('https://images.unsplash.com/photo-1565299585323-38d6b0865b47?q=80&w=1600&auto=format&fit=crop') center/cover;
+      color: #FFF;
+      text-align: center;
+      padding: var(--space-2xl) var(--space-sm);
+      border-radius: var(--radius-lg);
+      margin-top: var(--space-lg);
+      box-shadow: var(--shadow-md);
+    }
+    .catering-banner h2 { color: #FFF; font-size: 2.5rem; }
+    .catering-banner p { font-size: 1.2rem; max-width: 600px; margin: 0 auto var(--space-md); }
+
+    /* Reviews */
+    .reviews-section { background-color: var(--color-surface); }
+    .reviews-grid {
+      display: grid; grid-template-columns: 1fr; gap: var(--space-md);
+    }
+    @media (min-width: 768px) { .reviews-grid { grid-template-columns: repeat(3, 1fr); } }
+    .review-card {
+      background-color: var(--color-bg);
+      padding: var(--space-lg);
+      border-radius: var(--radius-lg);
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition-base), box-shadow var(--transition-base);
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+    }
+    .review-card:hover {
+      transform: translateY(-5px); box-shadow: var(--shadow-md);
+    }
+    .stars { color: var(--color-secondary); font-size: 1.5rem; margin-bottom: var(--space-xs); letter-spacing: 2px; }
+    .review-quote { font-style: italic; margin-bottom: var(--space-sm); color: var(--color-text-light); font-size: 1.05rem; }
+    .review-author { font-weight: 700; font-family: var(--font-display); font-size: 1.2rem; }
+
+    /* Location & Hours */
+    .location-grid {
+      display: grid; grid-template-columns: 1fr; gap: var(--space-md);
+    }
+    @media (min-width: 768px) { .location-grid { grid-template-columns: 1fr 1fr; gap: var(--space-lg); align-items: stretch; } }
+    .map-container {
+      border-radius: var(--radius-lg); overflow: hidden; height: 100%; min-height: 400px;
+      box-shadow: var(--shadow-md);
+    }
+    .hours-card {
+      background-color: var(--color-surface);
+      padding: var(--space-lg);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+    }
+    .hours-card h3 { font-size: 1.8rem; color: var(--color-primary); margin-bottom: var(--space-md); text-align: center;}
+    .hours-table { width: 100%; border-collapse: collapse; }
+    .hours-table td { padding: 0.75rem 0; border-bottom: 1px solid var(--color-border); }
+    .hours-table tr:last-child td { border-bottom: none; }
+    .hours-table td:nth-child(2) { text-align: right; font-weight: 600; }
+    .today-row { color: var(--color-primary); font-weight: bold; background-color: rgba(200, 76, 49, 0.05); }
+
+    /* Footer */
+    footer {
+      background-color: var(--color-text);
+      color: var(--color-bg);
+      padding: var(--space-xl) 0 var(--space-md);
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 1fr; gap: var(--space-lg);
+      margin-bottom: var(--space-xl);
+      text-align: left;
+    }
+    @media (min-width: 768px) { .footer-grid { grid-template-columns: repeat(3, 1fr); text-align: center; } }
+    .footer-col h4 { color: var(--color-secondary); margin-bottom: var(--space-sm); font-size: 1.5rem; }
+    .footer-col p, .footer-col a { color: #D5CCC6; font-size: 1rem; display: block; margin-bottom: 0.5rem; }
+    .footer-col a:hover { color: var(--color-primary); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: var(--space-md);
+      font-size: 0.9rem;
+      color: #9F918F;
+      text-align: center;
+    }
+    .social-links { display: flex; gap: var(--space-sm); margin-top: var(--space-sm); justify-content: center;}
+    .social-links a { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background-color: rgba(255,255,255,0.1); transition: background-color var(--transition-fast); }
+    .social-links a:hover { background-color: var(--color-primary); color: #FFF; }
+
+  </style>
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar" id="announcement">
+    <span>🌮 Taco Tuesday Specials & Happy Hour Every Weekday 4-6 PM! Bienvenidos!</span>
+    <button class="announcement-close" onclick="document.getElementById('announcement').classList.add('hidden')" aria-label="Close">×</button>
+  </div>
+
+  <!-- Sticky Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#" class="logo">La Cocina</a>
+      
+      <!-- Desktop Links -->
+      <div class="nav-links">
+        <a href="#about">Our Story</a>
+        <a href="#menu">Menu</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#location">Location</a>
+        <a href="#reservation" class="btn btn-secondary">Reserve a Table</a>
+        <button class="btn btn-primary" onclick="alert('Demo: This would link to DoorDash, UberEats, or a POS online ordering system.')">Order Online</button>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button class="mobile-menu-btn" onclick="document.getElementById('mobileMenu').classList.add('open')" aria-label="Open Menu">☰</button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-menu-close" onclick="document.getElementById('mobileMenu').classList.remove('open')" aria-label="Close Menu">×</button>
+    <a href="#about" onclick="document.getElementById('mobileMenu').classList.remove('open')">Our Story</a>
+    <a href="#menu" onclick="document.getElementById('mobileMenu').classList.remove('open')">Menu</a>
+    <a href="#gallery" onclick="document.getElementById('mobileMenu').classList.remove('open')">Gallery</a>
+    <a href="#location" onclick="document.getElementById('mobileMenu').classList.remove('open')">Location</a>
+    <a href="#reservation" onclick="document.getElementById('mobileMenu').classList.remove('open')">Reserve a Table</a>
+    <button class="btn btn-primary" style="margin-top: 1rem;" onclick="alert('Demo Mode: Order Online clicked.')">Order Online</button>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-content animate-on-scroll">
+      <h1>Authentic Mexican Cuisine in Somerville</h1>
+      <p>Bringing traditional family recipes and vibrant flavors to the heart of MA. Join us for a quick lunch, leisurely dinner, or a special celebration.</p>
+      <div class="hero-buttons">
+        <button class="btn btn-primary" onclick="alert('Demo: This would link to the online ordering platform.')">Order Online</button>
+        <a href="#menu" class="btn btn-secondary" style="color: #FFF; border-color: #FFF; background: rgba(0,0,0,0.2);">View Menu</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="container">
+    <div class="about-grid animate-on-scroll">
+      <div class="about-text">
+        <h3 class="subheading">Bienvenidos</h3>
+        <h2>Our Story</h2>
+        <p>Founded with a passion for bringing real family recipes to Somerville, La Cocina (Antojitos Latinos) is more than just a restaurant—it's a gathering place. For years, we have proudly served authentic Mexican cuisine, crafted from scratch using traditional techniques and the freshest ingredients.</p>
+        <p>Whether you're stopping by for our famous street tacos, a hearty burrito, or simply sharing freshly made guacamole with friends, our goal is to make every guest feel like family. Experience the warmth, the vibrant culture, and the true taste of Mexico right here on Broadway.</p>
+      </div>
+      <div>
+        <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?q=80&w=1200&auto=format&fit=crop" alt="Chef preparing fresh tacos" class="about-img">
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu Section -->
+  <section id="menu" class="menu-section">
+    <div class="container animate-on-scroll">
+      <div class="section-header">
+        <h2>Our Menu</h2>
+        <p>Authentic dishes prepared fresh daily. Ask about our daily specials!</p>
+      </div>
+      
+      <!-- Menu Tabs -->
+      <div class="menu-tabs">
+        <button class="active" onclick="switchTab(event, 'antojitos')">Antojitos</button>
+        <button onclick="switchTab(event, 'tacos')">Tacos</button>
+        <button onclick="switchTab(event, 'platos')">Platos Principales</button>
+        <button onclick="switchTab(event, 'bebidas')">Bebidas</button>
+      </div>
+
+      <!-- Tab Content: Antojitos -->
+      <div id="antojitos" class="menu-category-content active stagger-container">
+        <div class="menu-grid">
+          <div class="menu-item stagger-item">
+            <div class="menu-item-header">
+              <span class="menu-item-title">Fresh Guacamole & Chips</span>
+              <span class="menu-item-price">$9.00</span>
+            </div>
+            <p class="menu-item-desc">Mashed Hass avocados, cilantro, jalapeño, onions, lime juice. Made fresh to order.</p>
+          </div>
+          <div class="menu-item stagger-item">
+            <div class="menu-item-header">
+              <span class="menu-item-title">Queso Fundido</span>
+              <span class="menu-item-price">$11.00</span>
+            </div>
+            <p class="menu-item-desc">Melted Oaxaca and Monterey Jack cheese served bubbling hot with flour tortillas.</p>
+          </div>
+          <div class="menu-item stagger-item">
+            <div class="menu-item-header">
+              <span class="menu-item-title">Elote (Street Corn)</span>
+              <span class="menu-item-price">$6.00</span>
+            </div>
+            <p class="menu-item-desc">Grilled corn on the cob slathered with mayo, cotija cheese, chili powder, and lime.</p>
+          </div>
+          <div class="menu-item stagger-item">
+            <div class="menu-item-header">
+              <span class="menu-item-title">Nachos Supremos</span>
+              <span class="menu-item-price">$13.00</span>
+            </div>
+            <p class="menu-item-desc">Crispy tortilla chips topped with refried beans, melted cheese, pico de gallo, sour cream, and jalapeños.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Content: Tacos -->
+      <div id="tacos" class="menu-category-content stagger-container">
+        <div class="menu-grid">
+          <div class="menu-item stagger-item">
+            <div class="menu-item-header">
+              <span class="menu-item-title">Tacos Al Pastor</span>
+              <span class="menu-item-price">$14.00</span>
+            </div>
+            <p class="menu-item-desc">Three marinated pork tacos with pineapple, cilantro, and onions on soft corn tortillas.</p>
+          </div>
+          <div class="menu-item stagger-item">
+            <div class="menu-item-header">
+              <span class="menu-item-title">Tacos de Carne Asada</span>
+              <span class="menu-item-price">$15.00</span>
+            </div>
+            <p class="menu-item-desc">Grilled steak tacos topped with fresh onions, cilantro, and our house-made salsa verde.</p>
+          </div>
+          <div class="menu-item stagger-item">
+            <div class="menu-item-header">
+              <span class="menu-item-title">Tacos de Carnitas</span>
+              <span class="menu-item-price">$14.00</span>
+            </div>
+            <p class="menu-item-desc">Slow-braised tender pork topped with fresh pico de gallo.</p>
+          </div>
+          <div class="menu-item stagger-item">
+            <div class="menu-item-header">
+              <span class="menu-item-title">Tacos Vegetarianos</span>
+              <span class="menu-item-price">$13.00</span>
+            </div>
+            <p class="menu-item-desc">Grilled seasonal vegetables, black beans, cotija cheese, and avocado slices.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Content: Platos Principales -->
+      <div id="platos" class="menu-category-content stagger-container">
+        <div class="menu-grid">
+          <div class="menu-item stagger-item">
+            <div class="menu-item-header">
+              <span class="menu-item-title">Classic Burrito</span>
+              <span class="menu-item-price">$13.00</span>
+            </div>
+            <p class="menu-item-desc">Flour tortilla filled with your choice of meat, rice, beans, cheese, pico de gallo, and sour cream.</p>
+          </div>
+          <div class="menu-item stagger-item">
+            <div class="menu-item-header">
+              <span class="menu-item-title">Enchiladas Verdes</span>
+              <span class="menu-item-price">$16.00</span>
+            </div>
+            <p class="menu-item-desc">Three chicken enchiladas topped with tangy green tomatillo sauce, melted cheese, and sour cream. Served with rice and beans.</p>
+          </div>
+          <div class="menu-item stagger-item">
+            <div class="menu-item-header">
+              <span class="menu-item-title">Fajitas Mixtas</span>
+              <span class="menu-item-price">$20.00</span>
+            </div>
+            <p class="menu-item-desc">Sizzling skillet of steak, chicken, and shrimp with grilled bell peppers and onions. Served with warm tortillas.</p>
+          </div>
+          <div class="menu-item stagger-item">
+            <div class="menu-item-header">
+              <span class="menu-item-title">Quesadilla Grande</span>
+              <span class="menu-item-price">$12.00</span>
+            </div>
+            <p class="menu-item-desc">Large flour tortilla stuffed with melted cheese and your choice of meat, grilled until crispy. Served with guacamole.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Content: Bebidas -->
+      <div id="bebidas" class="menu-category-content stagger-container">
+        <div class="menu-grid">
+          <div class="menu-item stagger-item">
+            <div class="menu-item-header">
+              <span class="menu-item-title">Aguas Frescas</span>
+              <span class="menu-item-price">$4.00</span>
+            </div>
+            <p class="menu-item-desc">Refreshing traditional drinks made daily. Choose from Horchata, Jamaica (Hibiscus), or Tamarindo.</p>
+          </div>
+          <div class="menu-item stagger-item">
+            <div class="menu-item-header">
+              <span class="menu-item-title">Mexican Coca-Cola</span>
+              <span class="menu-item-price">$3.50</span>
+            </div>
+            <p class="menu-item-desc">Classic Coca-Cola sweetened with real cane sugar in a glass bottle.</p>
+          </div>
+          <div class="menu-item stagger-item">
+            <div class="menu-item-header">
+              <span class="menu-item-title">Jarritos</span>
+              <span class="menu-item-price">$3.50</span>
+            </div>
+            <p class="menu-item-desc">Mexican fruit sodas. Flavors: Mango, Pineapple, Mandarin, Tamarind, Fruit Punch.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Photo Gallery -->
+  <section id="gallery" class="container">
+    <div class="section-header animate-on-scroll">
+      <h2>Gallery</h2>
+      <p>A glimpse into our kitchen and dining room.</p>
+    </div>
+    <div class="gallery-grid stagger-container animate-on-scroll">
+      <div class="gallery-item stagger-item" onclick="openLightbox('https://images.unsplash.com/photo-1552332386-f8dd00dc2f85?q=80&w=800&auto=format&fit=crop')">
+        <img src="https://images.unsplash.com/photo-1552332386-f8dd00dc2f85?q=80&w=800&auto=format&fit=crop" loading="lazy" alt="Delicious Tacos">
+      </div>
+      <div class="gallery-item stagger-item" onclick="openLightbox('https://images.unsplash.com/photo-1564758564527-b97d79cbbaea?q=80&w=800&auto=format&fit=crop')">
+        <img src="https://images.unsplash.com/photo-1564758564527-b97d79cbbaea?q=80&w=800&auto=format&fit=crop" loading="lazy" alt="Fresh Guacamole">
+      </div>
+      <div class="gallery-item stagger-item" onclick="openLightbox('https://images.unsplash.com/photo-1584947935824-3475d6973347?q=80&w=800&auto=format&fit=crop')">
+        <img src="https://images.unsplash.com/photo-1584947935824-3475d6973347?q=80&w=800&auto=format&fit=crop" loading="lazy" alt="Burrito preparation">
+      </div>
+      <div class="gallery-item stagger-item" onclick="openLightbox('https://images.unsplash.com/photo-1514326640560-7d063ef2aed5?q=80&w=800&auto=format&fit=crop')">
+        <img src="https://images.unsplash.com/photo-1514326640560-7d063ef2aed5?q=80&w=800&auto=format&fit=crop" loading="lazy" alt="Restaurant interior details">
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <button class="lightbox-close" aria-label="Close">×</button>
+    <img id="lightbox-img" src="" alt="Full screen image">
+  </div>
+
+  <!-- Catering Banner Section -->
+  <section class="container catering-section">
+    <div class="catering-banner animate-on-scroll">
+      <h2>Let Us Cater Your Next Event</h2>
+      <p>From office lunches to family celebrations, we offer customizable catering packages and party trays that will bring the authentic taste of Mexico to your guests.</p>
+      <a href="#contact" class="btn btn-primary">Inquire About Catering</a>
+    </div>
+  </section>
+
+  <!-- Reviews Section -->
+  <section id="reviews" class="reviews-section">
+    <div class="container animate-on-scroll">
+      <div class="section-header">
+        <h2>What Our Guests Say</h2>
+        <p>Proudly maintaining a 4.7★ rating from our Somerville community.</p>
+      </div>
+      <div class="reviews-grid stagger-container animate-on-scroll">
+        <div class="review-card stagger-item">
+          <div class="stars">★★★★★</div>
+          <p class="review-quote">"The closest thing to the street tacos I grew up eating in Mexico. The Al Pastor is absolutely phenomenal. Highly recommend this hidden gem!"</p>
+          <span class="review-author">— Maria G.</span>
+        </div>
+        <div class="review-card stagger-item">
+          <div class="stars">★★★★★</div>
+          <p class="review-quote">"Incredible food, generous portions, and the staff is so welcoming. The guacamole is fresh and the enchiladas verdes are to die for!"</p>
+          <span class="review-author">— David T.</span>
+        </div>
+        <div class="review-card stagger-item">
+          <div class="stars">★★★★★</div>
+          <p class="review-quote">"Best authentic Mexican spot near Davis Square. Great for a quick lunch or a relaxed dinner. The horchata is perfectly balanced, too."</p>
+          <span class="review-author">— Sarah L.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reservation Section -->
+  <section id="reservation" class="container">
+    <div class="section-header animate-on-scroll">
+      <h2>Reserve a Table</h2>
+      <p>Planning a special dinner or coming with a large group? Let us know!</p>
+    </div>
+    <div class="form-container animate-on-scroll">
+      <form id="reservationForm" onsubmit="handleFormSubmit(event, 'reservationForm', 'reservationSuccess')">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="resName">Full Name *</label>
+            <input type="text" id="resName" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="resPhone">Phone Number *</label>
+            <input type="tel" id="resPhone" class="form-control" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="resDate">Date *</label>
+            <input type="date" id="resDate" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="resTime">Time *</label>
+            <select id="resTime" class="form-control" required>
+              <option value="">Select a time</option>
+              <option value="12:00 PM">12:00 PM</option>
+              <option value="1:00 PM">1:00 PM</option>
+              <option value="5:00 PM">5:00 PM</option>
+              <option value="6:00 PM">6:00 PM</option>
+              <option value="7:00 PM">7:00 PM</option>
+              <option value="8:00 PM">8:00 PM</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="resGuests">Number of Guests *</label>
+          <input type="number" id="resGuests" class="form-control" min="1" max="20" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Confirm Reservation</button>
+      </form>
+      <div id="reservationSuccess" class="form-success">
+        <h3>Thank You!</h3>
+        <p>This is a demo. In a live environment, your reservation request would be submitted successfully.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location & Contact -->
+  <section id="location" class="container">
+    <div class="section-header animate-on-scroll">
+      <h2>Visit Us</h2>
+      <p>Located on Broadway, near Powder House Square & Tufts University.</p>
+    </div>
+    <div class="location-grid animate-on-scroll">
+      <div class="map-container">
+        <!-- Google Maps Embed for 854 Broadway, Somerville, MA 02144 -->
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2947.2838501255554!2d-71.11899142385157!3d42.40038843389025!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89e3771966a0d0a5%3A0xc331d2729a8a7051!2s854%20Broadway%2C%20Somerville%2C%20MA%2002144!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      <div class="hours-card" id="contact">
+        <h3>Hours of Operation</h3>
+        <table class="hours-table" id="hoursTable">
+          <tr><td>Monday</td><td>Closed</td></tr>
+          <tr><td>Tuesday</td><td>9:00 AM - 9:00 PM</td></tr>
+          <tr><td>Wednesday</td><td>9:00 AM - 9:00 PM</td></tr>
+          <tr><td>Thursday</td><td>9:00 AM - 9:00 PM</td></tr>
+          <tr><td>Friday</td><td>9:00 AM - 9:00 PM</td></tr>
+          <tr><td>Saturday</td><td>9:00 AM - 9:00 PM</td></tr>
+          <tr><td>Sunday</td><td>9:00 AM - 9:00 PM</td></tr>
+        </table>
+        
+        <div style="margin-top: 2rem;">
+          <h4 style="font-family: var(--font-display); color: var(--color-primary); margin-bottom: 0.5rem;">Contact Information</h4>
+          <p><strong>Address:</strong> 854 Broadway, Somerville, MA 02144</p>
+          <p><strong>Phone:</strong> <a href="tel:+16177180223" style="color: var(--color-secondary);">+1 617-718-0223</a></p>
+          <p><strong>Email:</strong> <a href="mailto:info@antojitoslatinos.com" style="color: var(--color-secondary);">info@antojitoslatinos.com</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4 class="logo" style="color: var(--color-bg);">La Cocina</h4>
+          <p>Authentic Mexican Cuisine in the heart of Somerville, MA. Taste the tradition.</p>
+          <div class="social-links">
+            <!-- Dummy Social Links -->
+            <a href="#" aria-label="Facebook">F</a>
+            <a href="#" aria-label="Instagram">I</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <a href="#about">Our Story</a>
+          <a href="#menu">View Menu</a>
+          <a href="#reservation">Reserve a Table</a>
+          <a href="#" onclick="alert('Order Online Demo'); return false;">Order Online</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Us</h4>
+          <p>854 Broadway<br>Somerville, MA 02144</p>
+          <p>+1 617-718-0223</p>
+          <p>info@antojitoslatinos.com</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="year"></span> La Cocina Restaurant Corp (Antojitos Latinos Mexican). All rights reserved.</p>
+        <p style="margin-top: 0.5rem; font-size: 0.8rem; color: #666;">Website demo built for local business pitch.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // Set Current Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Menu Tab Switching
+    function switchTab(evt, tabId) {
+      // Hide all contents
+      document.querySelectorAll('.menu-category-content').forEach(el => el.classList.remove('active'));
+      // Remove active class from all buttons
+      document.querySelectorAll('.menu-tabs button').forEach(el => el.classList.remove('active'));
+      // Show selected content
+      document.getElementById(tabId).classList.add('active');
+      // Add active class to clicked button
+      evt.currentTarget.classList.add('active');
+      
+      // Re-trigger stagger animation for newly visible items
+      const activeContent = document.getElementById(tabId);
+      activeContent.classList.remove('visible');
+      // Small timeout to allow DOM to register the class removal before adding it back
+      setTimeout(() => {
+        activeContent.classList.add('visible');
+      }, 10);
+    }
+
+    // Lightbox
+    function openLightbox(imgSrc) {
+      document.getElementById('lightbox-img').src = imgSrc;
+      document.getElementById('lightbox').classList.add('active');
+      document.body.style.overflow = 'hidden'; // Prevent scrolling
+    }
+    function closeLightbox(evt) {
+      if(evt.target.tagName !== 'IMG') {
+        document.getElementById('lightbox').classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    }
+    // Escape key to close lightbox
+    document.addEventListener('keydown', function(event) {
+      if (event.key === "Escape") {
+        document.getElementById('lightbox').classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    });
+
+    // Dummy Form Submission
+    function handleFormSubmit(event, formId, successId) {
+      event.preventDefault();
+      document.getElementById(formId).style.display = 'none';
+      document.getElementById(successId).style.display = 'block';
+    }
+
+    // Highlight Today in Hours Table
+    const today = new Date().getDay(); // 0 is Sunday, 1 is Monday...
+    // Table rows: 1st row is Monday (index 0 in js but 1 in css if no header, wait actually table trs start at 0)
+    // Map JS getDay() to table row index (0=Sun -> row 6, 1=Mon -> row 0)
+    const rowMapping = { 1: 0, 2: 1, 3: 2, 4: 3, 5: 4, 6: 5, 0: 6 };
+    const tableRows = document.querySelectorAll('#hoursTable tr');
+    if(tableRows[rowMapping[today]]) {
+      tableRows[rowMapping[today]].classList.add('today-row');
+    }
+
+    // Navbar Scroll Effect
+    window.addEventListener('scroll', () => {
+      const navbar = document.getElementById('navbar');
+      if (window.scrollY > 50) {
+        navbar.style.boxShadow = '0 4px 12px rgba(0,0,0,0.1)';
+        navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+      } else {
+        navbar.style.boxShadow = '0 1px 3px rgba(62, 39, 35, 0.08)';
+        navbar.style.background = 'rgba(249, 247, 243, 0.95)';
+      }
+    });
+
+    // Intersection Observer for Animations (Moderate Intensity)
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          // Only animate once
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    // Observe single animated elements
+    document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+    
+    // Initial animation for the first visible menu tab
+    setTimeout(() => {
+      document.querySelector('.menu-category-content.active').classList.add('visible');
+    }, 500);
+
+  </script>
+</body>
+</html>
